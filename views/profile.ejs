@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-down {
+      animation: fadeInDown 0.6s ease-out;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen p-6 font-sans">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8 items-start">
+    <!-- Main Content: Form + Posts -->
+    <div class="flex-1 w-full space-y-8">
+      <!-- Post Creation Form -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl animate-fade-in-down">
+        <h2 class="text-2xl font-bold text-slate-800 mb-6">Create a New Post</h2>
+
+        <form action="/post" method="POST" class="space-y-4">
+          <textarea name="content" placeholder="What's on your mind?"
+            class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition resize-none h-32"
+            required></textarea>
+          <button type="submit"
+            class="w-full py-4 px-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl transition duration-300 shadow-md hover:shadow-lg active:scale-[0.98]">
+            Create Post
+          </button>
+        </form>
+      </div>
+
+      <!-- Posts Feed -->
+      <div class="space-y-6 animate-fade-in-down">
+        <h2 class="text-2xl font-bold text-slate-800 px-2">Your Posts</h2>
+        <div class="grid gap-6">
+          <% if (user.posts && user.posts.length> 0) { %>
+            <% user.posts.reverse().forEach(post=> { %>
+              <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-100">
+                <h3 class="text-indigo-600 font-semibold text-sm mb-2">@<%= user.username %></h3>
+                <p class="text-slate-700 leading-relaxed mb-4">
+                  <%= post.content %>
+                </p>
+                <div class="flex items-center justify-between text-sm text-slate-400">
+                  <span>
+                    <%= post.date.toLocaleString("en-IN", { day: "2-digit" , month: "2-digit" , year: "numeric" , hour: "2-digit" , minute: "2-digit" , hour12: false }); %>
+                  </span>
+                  <small class="text-indigo-600 font-semibold"><%= post.likes.length %> likes</small>
+                  <div class="flex items-center gap-4">
+                    <a href="/like/<%= post._id %>" class="hover:text-indigo-600 transition">
+                     <%= post.likes.includes(user._id) ? "Unlike" : "Like" %>
+                    </a>
+                    <a href="/edit/<%= post._id %>" class="hover:text-indigo-600 transition">Edit</a>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+                <% } else { %>
+                  <div class="bg-white p-12 rounded-3xl text-center border-2 border-dashed border-slate-200">
+                    <p class="text-slate-400">No posts yet. Start sharing your thoughts!</p>
+                  </div>
+                  <% } %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Card (Fixed to right side on desktop) -->
+    <div class="w-full md:w-80 lg:w-96 shrink-0 animate-fade-in-down md:sticky md:top-6">
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 to-blue-700 h-32 flex items-end justify-center">
+          <div class="bg-white p-1 rounded-full translate-y-1/2 shadow-lg">
+            <div
+              class="w-24 h-24 bg-slate-100 rounded-full flex items-center justify-center text-indigo-600 text-3xl font-bold border-4 border-white overflow-hidden">
+              <img src="/images/uploads/<%= user.profilepic %>" alt="" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-16 pb-10 px-8 text-center">
+          <h1 class="text-2xl font-extrabold text-slate-800 mb-1 truncate">
+            <%= user.name %>
+          </h1>
+          <p class="text-indigo-600 font-medium mb-8">@<%= user.username %>
+          </p>
+
+          <div class="space-y-3 text-left mb-10">
+            <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100 text-slate-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span class="text-sm truncate">
+                <%= user.email %>
+              </span>
+            </div>
+          </div>
+
+          <a href="/logout"
+            class="block w-full py-4 px-6 bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 font-bold rounded-2xl transition duration-300 text-center">
+            Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen p-6 font-sans">
+    <div class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mt-10">
+        <h2 class="text-xl font-semibold text-slate-800 mb-6 text-center">Upload Profile Picture</h2>
+        <form action="/profile/upload" method="POST" enctype="multipart/form-data" autocomplete="off"
+            class="flex flex-col gap-5">
+            <div class="space-y-2">
+                <label for="profilepic" class="text-sm font-medium text-slate-600 ml-1">Select an image file</label>
+                <input type="file" name="profilepic" id="profilepic"
+                    class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-600 hover:file:bg-indigo-100 border border-slate-200 rounded-xl p-1.5 cursor-pointer transition-all focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            </div>
+            <button type="submit"
+                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition-all duration-200 shadow-lg shadow-indigo-100 active:scale-[0.98]">
+                Upload Now
+            </button>
+        </form>
+    </div>
+</body>
+
+</html>
